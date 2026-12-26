@@ -1,4 +1,5 @@
 import { predictProba, expectedDays, fundingGap, TEXT_FIELDS } from './predict.js';
+import { choicesFor, breedName } from './choices.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -13,17 +14,21 @@ const BANDS = ['Same day', '1 to 7 days', '8 to 30 days', '31 to 90 days', 'Not 
 const YES_NO = { 1: 'Yes', 2: 'No', 3: 'Not sure' };
 const TYPES = { 1: 'Dog', 2: 'Cat' };
 
+// Fields whose choices come from labels.json.
+const LABELLED = Symbol('labelled');
+const BREEDS = ['Breed1', 'Breed2'];
+
 // [source, label, options | hint, initial value, min]
 const FIELDS = [
   ['Name', 'Name', 'Optional'],
   ['Type', 'Type', TYPES],
   ['Age', 'Age (months)', 'Whole months', '', 0],
   ['Gender', 'Gender', { 1: 'Male', 2: 'Female', 3: 'Mixed group' }],
-  ['Breed1', 'Main breed (id)', 'Numeric breed id', '', 0],
-  ['Breed2', 'Second breed (id)', '0 if none', 0, 0],
-  ['Color1', 'Main color (id)', 'Numeric color id', '', 0],
-  ['Color2', 'Second color (id)', '0 if none', 0, 0],
-  ['Color3', 'Third color (id)', '0 if none', 0, 0],
+  ['Breed1', 'Main breed', LABELLED],
+  ['Breed2', 'Second breed', LABELLED],
+  ['Color1', 'Main color', LABELLED],
+  ['Color2', 'Second color', LABELLED],
+  ['Color3', 'Third color', LABELLED],
   ['MaturitySize', 'Size at maturity', { 1: 'Small', 2: 'Medium', 3: 'Large', 4: 'Extra large' }],
   ['FurLength', 'Fur length', { 1: 'Short', 2: 'Medium', 3: 'Long' }],
   ['Vaccinated', 'Vaccinated', YES_NO],
@@ -32,7 +37,7 @@ const FIELDS = [
   ['Health', 'Health', { 1: 'Healthy', 2: 'Minor injury', 3: 'Serious injury' }],
   ['Quantity', 'Pets in this listing', 'At least 1', 1, 1],
   ['Fee', 'Adoption fee (MYR)', '0 if free', 0, 0],
-  ['State', 'State (id)', 'Numeric state id', '', 0],
+  ['State', 'State', LABELLED],
   ['VideoAmt', 'Videos', 'Number of videos', 0, 0],
   ['PhotoAmt', 'Photos', 'Number of photos', 0, 0],
   ['Description', 'Description', 'Optional'],
@@ -43,7 +48,9 @@ function control([source, label, extra, initial, min]) {
   const isText = TEXT_FIELDS.includes(source);
   let input;
   let hint = typeof extra === 'string' ? extra : '';
-  if (typeof extra === 'object') {
+  if (extra === LABELLED) {
+    input = el('select', { required: true }); // filled once labels.json has loaded
+  } else if (typeof extra === 'object') {
     input = el('select', {}, ...Object.entries(extra).map(([value, text]) => el('option', { value }, text)));
   } else if (source === 'Description') {
     input = el('textarea', { rows: 4 });
@@ -89,8 +96,18 @@ function showResult({ probs, days, gap }) {
   $('result').hidden = false;
 }
 
-function setupForm(model) {
+// Required fields start on an empty "Choose" entry; optional ones start on None (0).
+function fill(labels, source) {
+  const choices = choicesFor(labels, source, Number($('f-Type').value));
+  const placeholder = choices[0][0] === 0 ? [] : [el('option', { value: '' }, 'Choose…')];
+  $(`f-${source}`).replaceChildren(...placeholder,
+    ...choices.map(([value, text]) => el('option', { value }, text)));
+}
+
+function setupForm(model, labels) {
   const form = $('listing-form');
+  for (const [source, , extra] of FIELDS) if (extra === LABELLED) fill(labels, source);
+  $('f-Type').addEventListener('change', () => BREEDS.forEach((source) => fill(labels, source)));
   form.querySelector('button').disabled = false;
   // A shown estimate must never belong to older inputs.
   form.addEventListener('input', () => { $('result').hidden = true; $('form-error').textContent = ''; });
@@ -126,7 +143,7 @@ function sponsor(pet, button) {
   dialog.showModal();
 }
 
-function petCard(pet) {
+function petCard(pet, labels) {
   const { listing } = pet;
   const button = el('button', { type: 'button' }, 'Sponsor');
   button.setAttribute('aria-label', `Sponsor ${listing.Name} (simulated)`);
@@ -134,7 +151,7 @@ function petCard(pet) {
   return el('li', { className: 'tag' },
     el('p', { className: 'stamp' }, 'Simulated pet'),
     el('h3', {}, listing.Name),
-    el('p', { className: 'meta' }, `${TYPES[listing.Type]} · ${listing.Age} ${listing.Age === 1 ? 'month' : 'months'}${listing.Quantity > 1 ? ` · group of ${listing.Quantity}` : ''}`),
+    el('p', { className: 'meta' }, `${TYPES[listing.Type]} · ${breedName(labels, listing.Breed1)} · ${listing.Age} ${listing.Age === 1 ? 'month' : 'months'}${listing.Quantity > 1 ? ` · group of ${listing.Quantity}` : ''}`),
     el('p', {}, listing.Description || 'No description.'),
     el('p', { className: 'gap' }, el('b', {}, money(pet.gap)), ' cost gap'),
     el('p', { className: 'meta' }, `${pet.days.toFixed(0)} expected days × MYR ${pet.daily_cost_myr}/day (simulated)`),
@@ -154,19 +171,21 @@ function banner(text) {
 }
 
 async function main() {
+  const labels = await getJson('labels.json');
+  if (!labels) throw new Error('labels.json is missing');
   let model = await getJson('model.json');
   if (!model) {
     model = await getJson('fixtures/toy-model.json');
     if (!model) throw new Error('No model file found');
     banner('This is a demo model, not trained: the numbers below are illustrative only.');
   }
-  setupForm(model);
+  setupForm(model, labels);
 
   const { pets } = await getJson('fixtures/sample-pets.json');
   const ranked = pets
     .map((pet) => ({ ...pet, ...estimate(model, pet.listing, pet.daily_cost_myr) }))
     .sort((a, b) => b.gap - a.gap);
-  $('pets').replaceChildren(...ranked.map(petCard));
+  $('pets').replaceChildren(...ranked.map((pet) => petCard(pet, labels)));
 }
 
 function showView() {

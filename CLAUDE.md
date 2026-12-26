@@ -18,7 +18,9 @@ Ideia escolhida (ADR-001, em `docs/decisions/`): um modelo prevê a distribuiç�
 - `src/petfund/model.py`: regressão logística multinomial em numpy/scipy. O modelo inteiro é o dicionário descrito em `docs/model-json.md`, que é o contrato com o site: mudar entrada, fonte derivada ou transformação exige mudar esse doc, `model.py` e `web/predict.js` juntos.
 - `scripts/train.py`: validação cruzada por resgatador; com `--export web` treina em tudo e grava `web/model.json` e `web/fixtures/parity.json` (anúncios sintéticos, nunca linha real). Medido em 2026-12-26: log loss 1,3716 (l2 = 0,001, escolhido na própria validação cruzada, logo levemente otimista), erro médio de 31,5 dias, P(faixa 4) calibrada por decil.
 - `web/`: site estático sem build; `predict.js` refaz a previsão no navegador e `node --test web/` confere a paridade com o Python a 1e-9.
-- Ainda não existe: notebook Kaggle, hospedagem, writeup, vídeo.
+- `notebooks/petfinder-cost-gap.ipynb`: **arquivo gerado**, nunca editar à mão. `scripts/build_notebook.py` monta as células a partir de `src/petfund/*.py`, `scripts/baseline.py` e `scripts/train.py` (tira os imports `from petfund` e o bloco `__main__`) mais o texto em inglês que está no próprio script. Mudou código ou narrativa: regerar. Por isso esses arquivos precisam continuar concatenáveis num único namespace (sem nomes em conflito).
+- `scripts/export_labels.py`: grava `web/labels.json` (raça, cor, estado) a partir dos CSVs de rótulos em `data/`.
+- Ainda não existe: hospedagem, writeup, vídeo. Notebook ainda não foi rodado no Kaggle.
 
 ## Comandos
 
@@ -29,6 +31,8 @@ PYTHONPATH=src python scripts/baseline.py   # piso de validação (PowerShell: $
 PYTHONPATH=src python scripts/train.py      # validação cruzada do modelo (~20 s)
 PYTHONPATH=src python scripts/train.py --export web   # regrava modelo e fixtures do site
 node --test web/                            # testes do site, inclui paridade Python x JS
+python scripts/build_notebook.py --run      # regera o notebook, executa as células e confere com web/model.json (~40 s)
+python scripts/export_labels.py             # regrava web/labels.json
 ```
 
 Lógica nova entra com teste falhando primeiro.

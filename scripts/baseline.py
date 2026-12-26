@@ -19,8 +19,7 @@ def class_frequencies(y):
     return np.bincount(y, minlength=N_CLASSES) / len(y)
 
 
-def main(path):
-    df = pd.read_csv(path)
+def baseline_report(df):
     y = df["AdoptionSpeed"].to_numpy()
     folds = group_folds(df["RescuerID"].to_numpy(), n_folds=5, seed=0)
 
@@ -45,4 +44,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PATH)
+    baseline_report(pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PATH))

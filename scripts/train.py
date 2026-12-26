@@ -55,13 +55,8 @@ def synthetic_listings(df, n, seed):
     return out
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default=DEFAULT_PATH)
-    parser.add_argument("--export", type=Path)
-    args = parser.parse_args()
-
-    df = pd.read_csv(args.data)
+def cv_report(df):
+    """Print cross-validated quality for each l2 and return the best l2."""
     y = df["AdoptionSpeed"].to_numpy()
     folds = group_folds(df["RescuerID"].to_numpy(), n_folds=5, seed=0)
     true_days = np.asarray(SPEED_DAYS)[y]
@@ -83,21 +78,32 @@ def main():
     top = order[-len(df) // 5 :]
     print(f"top 20% by predicted P(band 4): share truly not adopted in 100 days = {(y[top] == 4).mean():.3f}")
 
-    if args.export:
-        model = {"version": 1, "speed_days": list(SPEED_DAYS), **fit(df, best)}
-        cases = synthetic_listings(df, n=50, seed=0)
-        case_probs = predict_proba(model, cases)
-        fixture = {
-            "cases": [
-                {"listing": listing, "probs": p.tolist(), "expected_days": float(expected_days(p))}
-                for listing, p in zip(json.loads(cases.to_json(orient="records")), case_probs)
-            ]
-        }
-        (args.export / "fixtures").mkdir(parents=True, exist_ok=True)
-        (args.export / "model.json").write_text(json.dumps(model), encoding="utf-8")
-        (args.export / "fixtures" / "parity.json").write_text(json.dumps(fixture), encoding="utf-8")
-        print(f"exported model ({len(model['coef'][0])} inputs) and {len(cases)} parity cases to {args.export}")
+    return best
+
+
+def export(df, l2, web_dir):
+    """Fit on every row and write the model and the synthetic parity cases the site tests against."""
+    model = {"version": 1, "speed_days": list(SPEED_DAYS), **fit(df, l2)}
+    cases = synthetic_listings(df, n=50, seed=0)
+    case_probs = predict_proba(model, cases)
+    fixture = {
+        "cases": [
+            {"listing": listing, "probs": p.tolist(), "expected_days": float(expected_days(p))}
+            for listing, p in zip(json.loads(cases.to_json(orient="records")), case_probs)
+        ]
+    }
+    (web_dir / "fixtures").mkdir(parents=True, exist_ok=True)
+    (web_dir / "model.json").write_text(json.dumps(model), encoding="utf-8")
+    (web_dir / "fixtures" / "parity.json").write_text(json.dumps(fixture), encoding="utf-8")
+    print(f"exported model ({len(model['coef'][0])} inputs) and {len(cases)} parity cases to {web_dir}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", default=DEFAULT_PATH)
+    parser.add_argument("--export", type=Path)
+    args = parser.parse_args()
+    data = pd.read_csv(args.data)
+    best_l2 = cv_report(data)
+    if args.export:
+        export(data, best_l2, args.export)
