@@ -19,6 +19,7 @@ Ideia escolhida (ADR-001, em `docs/decisions/`): um modelo prevê a distribuiç�
 - `scripts/train.py`: validação cruzada por resgatador; com `--export web` treina em tudo e grava `web/model.json` e `web/fixtures/parity.json` (anúncios sintéticos, nunca linha real). Medido em 2026-12-26: log loss 1,3716 (l2 = 0,001, escolhido na própria validação cruzada, logo levemente otimista), erro médio de 31,5 dias, P(faixa 4) calibrada por decil.
 - `web/`: site estático sem build; `predict.js` refaz a previsão no navegador e `node --test web/` confere a paridade com o Python a 1e-9.
 - `notebooks/petfinder-cost-gap.ipynb`: **arquivo gerado**, nunca editar à mão. `scripts/build_notebook.py` monta as células a partir de `src/petfund/*.py`, `scripts/baseline.py` e `scripts/train.py` (tira os imports `from petfund` e o bloco `__main__`) mais o texto em inglês que está no próprio script. Mudou código ou narrativa: regerar. Por isso esses arquivos precisam continuar concatenáveis num único namespace (sem nomes em conflito).
+- `scripts/experiment_trees.py`: comparação com árvores (único uso de `scikit-learn`). Empatou com o logístico; números no ADR-001. Não é parte do produto.
 - `scripts/export_labels.py`: grava `web/labels.json` (raça, cor, estado) a partir dos CSVs de rótulos em `data/`.
 - Ainda não existe: hospedagem, writeup, vídeo. Notebook ainda não foi rodado no Kaggle.
 
@@ -34,6 +35,8 @@ node --test web/                            # testes do site, inclui paridade Py
 python scripts/build_notebook.py --run      # regera o notebook, executa as células e confere com web/model.json (~40 s)
 python scripts/export_labels.py             # regrava web/labels.json
 ```
+
+Há dois Pythons: o `.venv` do `uv sync` (tem `scikit-learn`, não precisa de `PYTHONPATH`; usar `.venv/Scripts/python`) e o do sistema (tem `nbformat`, necessário para `build_notebook.py`). Os testes passam nos dois.
 
 Lógica nova entra com teste falhando primeiro.
 
