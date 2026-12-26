@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "speed_days": [0.0, 4.0, 19.0, 60.5, 100.0],
+  "inputs": [
+    {"kind": "numeric", "source": "Age", "transform": "log1p", "mean": 1.0, "std": 2.0},
+    {"kind": "onehot", "source": "Type", "levels": [1, 2]},
+    {"kind": "numeric", "source": "PhotoAny", "transform": "identity", "mean": 0.0, "std": 1.0},
+    {"kind": "numeric", "source": "DescriptionWords", "transform": "log1p", "mean": 0.0, "std": 1.0}
+  ],
+  "coef": [
+    [-0.6, 0.0, 0.0, 0.3, 0.0],
+    [-0.3, 0.0, 0.0, 0.2, 0.1],
+    [0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.2, 0.0, 0.0, -0.2, 0.0],
+    [0.8, 0.0, 0.3, -1.0, -0.2]
+  ],
+  "intercept": [0.0, 0.0, 0.0, 0.0, 0.0]
+}

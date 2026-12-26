@@ -1,0 +1,15 @@
+# Dados da competição: uso não comercial, não redistribuir
+data/
+
+# Segredos
+.env
+.env.*
+kaggle.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/

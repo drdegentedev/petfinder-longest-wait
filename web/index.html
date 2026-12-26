@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'">
+  <title>Longest Wait: sponsor the pets that will wait longest</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="brand">Longest Wait</p>
+    <h1>Sponsor the pets that will <em>wait longest.</em></h1>
+    <p>A model estimates how long a listing will take to be adopted. Expected days &times; the shelter's daily upkeep cost = that pet's cost gap.</p>
+    <nav aria-label="Views">
+      <a href="#donor">Donor</a>
+      <a href="#rescuer">Rescuer</a>
+    </nav>
+  </header>
+
+  <p id="banner" class="banner" role="status" hidden></p>
+  <noscript><p class="banner">This demo needs JavaScript.</p></noscript>
+
+  <main>
+    <section id="donor" aria-labelledby="donor-title">
+      <h2 id="donor-title">Who needs a sponsor most</h2>
+      <p class="sim"><strong>Simulated:</strong> these pets are fictional, their daily costs are invented and payments are not real. Ranked by estimated cost gap.</p>
+      <ol id="pets" class="pets"></ol>
+    </section>
+
+    <section id="rescuer" aria-labelledby="rescuer-title" hidden>
+      <h2 id="rescuer-title">Check a new listing</h2>
+      <p>Nothing you type leaves your browser.</p>
+      <form id="listing-form">
+        <div id="fields" class="fields"></div>
+        <button type="submit" disabled>Estimate wait and cost gap</button>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+      <div id="result" class="result" aria-live="polite" hidden>
+        <dl class="figures">
+          <div><dt>Expected wait</dt><dd id="days"></dd></div>
+          <div><dt>Cost gap</dt><dd id="gap"></dd></div>
+        </dl>
+        <h3>Chance of each adoption speed</h3>
+        <div id="bar" class="bar" aria-hidden="true"></div>
+        <ul id="legend" class="legend"></ul>
+        <p class="note">The last band means "not adopted after 100 days". It is counted as exactly 100 days, so long waits and their cost are <strong>understated</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="sponsor-dialog" aria-labelledby="dialog-title">
+    <p class="stamp">Simulated payment</p>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-text"></p>
+    <p><strong>This is a demo. The payment is SIMULATED and no money moves.</strong></p>
+    <form method="dialog">
+      <button value="cancel" class="quiet">Cancel</button>
+      <button value="confirm">Confirm simulated sponsorship</button>
+    </form>
+  </dialog>
+  <p id="announce" class="visually-hidden" role="status"></p>
+
+  <footer>Estimates are statistical guesses, not a promise about any animal.</footer>
+</body>
+</html>
