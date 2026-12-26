@@ -36,7 +36,9 @@ Mesmos 5 folds por resgatador, 14.993 anúncios, mesmas colunas:
 - Regressão logística (a que vai no site): 1,3716; erro médio 31,5 dias; 57,0% de faixa 4 entre os 20% com maior P(faixa 4).
 - Árvores com boosting (`scripts/experiment_trees.py`, `HistGradientBoostingClassifier`, 3 configurações): 1,3704 a 1,3769; erro médio 30,9 dias; 57,8% a 58,1%.
 
-A melhor configuração de árvores ganha 0,0012 de log loss, menos que a variação entre folds (1,360 a 1,390 no logístico). Não paga a perda de um modelo que cabe em JSON e roda no navegador. Ganho adicional, se vier, vem de informação nova (texto, fotos), não de outro algoritmo nas mesmas colunas.
+A melhor configuração de árvores ganha 0,0012 de log loss, menos que a variação entre folds (1,360 a 1,390 no logístico). Não paga a perda de um modelo que cabe em JSON e roda no navegador. Ganho adicional, se vier, vem de informação nova, não de outro algoritmo nas mesmas colunas.
+
+Palavras da descrição (sondagem descartável, TF-IDF de 300 e de 2.000 termos somado às mesmas entradas, `LogisticRegression` do scikit-learn): melhor log loss 1,3664 contra 1,3719 sem texto na mesma sondagem; 58,6% contra 57,0% no ranqueamento. Ganho de 0,005 não justifica levar vocabulário e tokenização idênticos para o navegador. Texto fica fora; a informação que resta testar são as fotos.
 
 ## Consequências
 
