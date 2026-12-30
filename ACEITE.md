@@ -19,11 +19,11 @@ Sistema digital de arrecadação (site, app ou plugin) para o PetFinder.my, abri
 Principal: 20, 10 e 5 mil. Categorias, 5 mil cada: Budget Deployment (custo quase zero), Community Engagement, Premium Feature. Dá para acumular principal e categoria.
 
 ## Entrega (1 writeup por time)
-- [ ] Writeup de até 1.500 palavras: quem paga, como o dinheiro chega, o que é simulado, validação do modelo, custo mensal por 1.000 usuários contra arrecadação esperada
+- [ ] Writeup de até 1.500 palavras (rascunho em `docs/writeup.md`, falta o link do vídeo e a revisão do Vinicius): quem paga, como o dinheiro chega, o que é simulado, validação do modelo, custo mensal por 1.000 usuários contra arrecadação esperada
 - [ ] Vídeo no YouTube de até 3 min (é a triagem para o top 100)
-- [ ] Notebook Kaggle público que roda de ponta a ponta
-- [ ] Demo no ar que aceite entrada nova
-- [ ] Repositório GitHub público, se houver código fora do notebook
+- [ ] Notebook Kaggle público que roda de ponta a ponta (rodou de ponta a ponta em 2026-12-30, ainda privado: https://www.kaggle.com/code/gingiskhan95/petfinder-cost-gap)
+- [x] Demo no ar que aceite entrada nova (2026-12-30: https://drdegentedev.github.io/petfinder-longest-wait/)
+- [x] Repositório GitHub público, se houver código fora do notebook (2026-12-30: https://github.com/drdegentedev/petfinder-longest-wait)
 
 ## Nota (0 a 4 por item)
 Ciência de dados e modelo 30%; impacto e viabilidade 30%; função e experiência 20%; custo e margem 10%; writeup e vídeo 10%.

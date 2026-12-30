@@ -1,6 +1,6 @@
 # ADR-002: Demo no GitHub Pages, publicada a partir de `web/` do repositório público
 
-Status: PROPOSED (2026-12-30). Nada foi publicado; tornar o repositório público e ligar o Pages são ações do Vinicius.
+Status: ACCEPTED (2026-12-30). Com OK do Vinicius no mesmo dia, o repositório ficou público em https://github.com/drdegentedev/petfinder-longest-wait e o Pages serve a demo em https://drdegentedev.github.io/petfinder-longest-wait/ (primeira publicação conferida arquivo a arquivo; `model.json` servido idêntico ao local).
 
 ## Contexto
 
@@ -30,7 +30,7 @@ A entrega exige demo no ar até o fim do julgamento (resultado previsto para 30/
 
 1. **`web/labels.json` em repositório público.** O arquivo traz nomes de raça, cor e estado copiados dos CSVs de rótulos da competição, e a regra proíbe repassar dados da competição. São tabelas de códigos, não anúncios, e `web/model.json` só tem coeficientes; ainda assim a leitura da regra é dele. Se a resposta for não, o formulário passa a pedir código numérico ou a usar uma lista própria de nomes, e isso muda `choices.js`.
 2. **Histórico do git.** Conferido em 2026-12-30 nos 4 commits de `main` (34 caminhos): nenhum arquivo de `data/`, CSV ou segredo. Reconferir no dia de abrir o repositório.
-3. OK explícito para tornar o repositório público e ligar o Pages (Settings → Pages → Source: GitHub Actions).
+3. Resolvida: OK dado em 2026-12-30. A pendência 1 foi publicada junto, sem resposta explícita sobre `labels.json`; se a leitura da regra for não, tirar o arquivo e reescrever o histórico.
 
 Licença: MIT, arquivo `LICENSE` na raiz, a mesma já declarada no `pyproject.toml`.
 

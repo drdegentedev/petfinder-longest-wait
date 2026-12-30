@@ -1,0 +1,13 @@
+{
+  "id": "gingiskhan95/petfinder-cost-gap",
+  "title": "PetFinder Cost Gap",
+  "code_file": "petfinder-cost-gap.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "competition_sources": ["petfinder-ai-fur-good"],
+  "dataset_sources": [],
+  "kernel_sources": []
+}

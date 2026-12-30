@@ -1,8 +1,8 @@
 # Longest Wait: sponsor the pets that will wait longest
 
-<!-- Draft of 2026-12-30. Fill in before submission: DEMO_URL, NOTEBOOK_URL, REPO_URL, VIDEO_URL. Limit: 1,500 words. -->
+<!-- Draft of 2026-12-30. Fill in before submission: VIDEO_URL. The notebook is still private on Kaggle. Limit: 1,500 words. -->
 
-Demo: DEMO_URL · Notebook: NOTEBOOK_URL · Code: REPO_URL · Video: VIDEO_URL
+Demo: https://drdegentedev.github.io/petfinder-longest-wait/ · Notebook: https://www.kaggle.com/code/gingiskhan95/petfinder-cost-gap · Code: https://github.com/drdegentedev/petfinder-longest-wait · Video: VIDEO_URL
 
 ## The problem
 
@@ -75,4 +75,4 @@ The model is a file of coefficients evaluated in the visitor's browser. There is
 
 ## Reproducibility
 
-The notebook trains and validates the model end to end on the competition's historical dataset and exports the model file the demo uses. It is generated from the repository sources, so the notebook and the demo run the same code. An automated test checks that the browser implementation reproduces the Python predictions to 1e-9 on 50 synthetic listings.
+The notebook trains and validates the model end to end on the competition's historical dataset and exports the model file. Run on Kaggle, it reproduces every validation figure above; its exported model differs from the demo's only by optimiser tolerance (at most 0.01 expected days on 50 synthetic listings). It is generated from the repository sources, so the notebook and the demo run the same code. An automated test checks that the browser implementation reproduces the Python predictions to 1e-9 on 50 synthetic listings.

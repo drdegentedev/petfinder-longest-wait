@@ -21,7 +21,9 @@ Ideia escolhida (ADR-001, em `docs/decisions/`): um modelo prevê a distribuiç�
 - `notebooks/petfinder-cost-gap.ipynb`: **arquivo gerado**, nunca editar à mão. `scripts/build_notebook.py` monta as células a partir de `src/petfund/*.py`, `scripts/baseline.py` e `scripts/train.py` (tira os imports `from petfund` e o bloco `__main__`) mais o texto em inglês que está no próprio script. Mudou código ou narrativa: regerar. Por isso esses arquivos precisam continuar concatenáveis num único namespace (sem nomes em conflito).
 - `scripts/experiment_trees.py`: comparação com árvores (único uso de `scikit-learn`). Empatou com o logístico; números no ADR-001. Não é parte do produto.
 - `scripts/export_labels.py`: grava `web/labels.json` (raça, cor, estado) a partir dos CSVs de rótulos em `data/`.
-- Ainda não existe: hospedagem, writeup, vídeo. Notebook ainda não foi rodado no Kaggle.
+- Hospedagem (ADR-002): GitHub Pages publica `web/` a cada push em `main`, depois de `node --test web/`. Todo push em `main` vai ao ar; trabalho em andamento fica em branch.
+- `notebooks/kernel-metadata.json`: destino do `kaggle kernels push -p notebooks`. O notebook roda no Kaggle e está privado; torná-lo público é ação do Vinicius.
+- `docs/writeup.md`: rascunho do writeup. `docs/video-script.md`: roteiro do vídeo. Ainda não existe: vídeo gravado.
 
 ## Comandos
 

@@ -86,7 +86,9 @@ Fit on every row and write `model.json`, plus 50 test cases the JavaScript imple
 
 
 def build():
-    notebook = nbformat.v4.new_notebook()
+    # Kaggle executes through papermill, which refuses a notebook without a kernel name.
+    kernel = {"name": "python3", "display_name": "Python 3", "language": "python"}
+    notebook = nbformat.v4.new_notebook(metadata={"kernelspec": kernel})
     make = {"md": nbformat.v4.new_markdown_cell, "code": nbformat.v4.new_code_cell}
     notebook.cells = [make[kind](text) for kind, text in CELLS]
     NOTEBOOK.parent.mkdir(exist_ok=True)
